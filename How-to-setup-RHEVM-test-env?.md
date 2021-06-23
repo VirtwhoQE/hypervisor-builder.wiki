@@ -8,6 +8,7 @@ Set up a new virtual machine(RHEL7.8) by KVM with the following values:
 * memory:4096
 * cpu:2
 * disk:50G  
+
 (1). Configure Hostname  
 Firstly, we check the default hostname by command `#hostname`, then add it to `/etc/hostname`.
 Note: no need to rename the hostname, otherwise will make error when setup rhevm below, because the DNS server can't analysis the renamed hostname.  
@@ -17,13 +18,13 @@ bootp-73-5-244.rhts.eng.pek2.redhat.com
 # cat /etc/hostname 
 localhost.localdomain
 bootp-73-5-244.rhts.eng.pek2.redhat.com
-```
+```    
 (2). Configure `/etc/hosts`  
 Then we configure the /etc/hosts file with hostname, which is a mapping of hosts to IP address, then we can connect or ping the system by IP or hostname.  
 ```
 #vi /etc/hosts
 110.73.5.244 bootp-73-5-244.rhts.eng.pek2.redhat.com
-```
+```  
 (3). Disable Firewall  
 And we need to stop/disable the firewall service.  
 `#systemctl disable firewalld         #permanent#`  
@@ -41,13 +42,15 @@ Then we can start to install the rhevm packaged by yum option, it will install a
 ```
 # 4. Configure RHVM
 After we have installed the rhevm package and dependencies, we must configure the rhvm using the engine-setup command. This command will ask us a series of questions and after we provide the required values for all questions, applies that configuration and then we can start the ovirt-engine service.  
-After start engine-setup, it will guide us through several distinct configuration stages, each comprising several steps that require us input, but the suggested configuration defaults are provided in square brackets, if the suggested value is acceptable for a given step, we can just press Enter to accept it.  
-Note: For our testing, most of the values we can press Enter to accept the suggested options, besides below 3 points:  
-For FQDN, must check if it matches the default hostname, if yes, press Enter.    
-But if we have renamed the hostname or other connection issue, will result in below fail info:  
+After start engine-setup, it will guide us through several distinct configuration stages, each comprising several steps that require us input, but the suggested configuration defaults are provided in square brackets, if the suggested value is acceptable for a given step, we can just press **Enter** to accept it.    
+**Note**: Most of the values we can press Enter to accept the suggested options, besides below 3 points:  
+* For FQDN, must check if it matches the default hostname, if yes, press Enter.    
+But if we have renamed the hostname or other connection issue, will result in below fail info:    
+```
 [WARNING] Failed to resolve dhcp-128-73.nay.redhat.com using DNS, it can be resolved only locally.
-For firewall, we select "No" to setup.  
-Set the admin password by manual.  
+```
+* For firewall, we select "No" to setup.  
+* Set the admin password by manual.  
 
 # 5.Setup the RHEVM host
  
