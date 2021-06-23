@@ -10,7 +10,7 @@ Set up a new virtual machine(RHEL7.8) by KVM with the following values:
 * disk:50G  
 
 (1). Configure Hostname  
-Firstly, we check the default hostname by command `#hostname`, then add it to `/etc/hostname`.
+Firstly, we check the default hostname by command `#hostname`, then add it to `/etc/hostname`.  
 Note: no need to rename the hostname, otherwise will make error when setup rhevm below, because the DNS server can't analysis the renamed hostname.  
 ```
 # hostname
