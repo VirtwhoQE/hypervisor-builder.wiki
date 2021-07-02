@@ -108,5 +108,6 @@ With right user name and password entering, it will enter into the RHVM page, th
 (4). Add disk for VM, hit the name of the virtual machines -> Disks -> new, input Size, hit OK.  
 (5). Hit Console of the VM, install VM by PXE.  
 (6). After install successfully, change boot options to Hard Disk.(Edit Virtual Machin->Boot Options->Fisrst Device)  
+# Reference: https://access.redhat.com/documentation/en-us/red_hat_virtualization/4.3
 
 
