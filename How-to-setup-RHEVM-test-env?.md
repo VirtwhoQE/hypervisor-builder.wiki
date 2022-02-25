@@ -2,7 +2,7 @@
 # 1. Overview  
 Red Hat Virtualization Manager(RHVM) is one of the core components of Red Hat Virtualization environment. The rhvm provides centralized management for a virtualized environment. A number of different interfaces can be used to access the rhvm. Each interface facilitates access to the virtualized environment in a different manner.  
 The RHVM provides graphical interfaces and an Application Programming Interface(API), each interface connects to the Manager, an application delivered by an embedded instance of the Red Hat JBoss Enterprise Application Platform. There are a number of other components which support the RHVM in addition to Red Hat JBoss Enterprise Application Platform.
-# 2. Confiugre Host
+# 2. Configure Host
 Firstly we need to install a Red Hat Enterprise Linux base operating system (RHEL-7.8) and configure it as rhevm requirements.  
 Set up a new virtual machine(RHEL7.8) by KVM with the following values:
 * memory:4096
